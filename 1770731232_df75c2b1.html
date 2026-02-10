@@ -1,0 +1,627 @@
+这是一份经过深度美化、符合顶级咨询公司（如麦肯锡、BCG）视觉标准的HTML报告。
+
+**主要优化点：**
+1.  **视觉层级**：引入了更严格的排版系统，通过字重、颜色和留白区分信息层级。
+2.  **专业配色**：使用了麦肯锡经典的“深海蓝”作为主色调，搭配高级灰和功能色（红/黄/绿）。
+3.  **组件化设计**：
+    *   **Timeline**：改为左侧边框贯穿式设计，视觉更流畅。
+    *   **Matrix**：采用卡片悬浮风格，增强阅读体验。
+    *   **Insight**：改为深色通栏模式，强调“So What”核心结论的权威性。
+4.  **微交互**：增加了轻微的悬停阴影效果，提升质感。
+5.  **打印友好**：优化了容器宽度和背景对比度，适合导出PDF或直接演示。
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategy Report: Xiaomi EV Reputation Risk Assessment</title>
+    <style>
+        /* --- 基础变量定义 --- */
+        :root {
+            --primary-color: #051C2C; /* 麦肯锡深蓝 */
+            --accent-color: #0032A0; /* 亮蓝用于强调 */
+            --bg-color: #F4F6F8;
+            --card-bg: #FFFFFF;
+            --text-main: #1A1A1A;
+            --text-sub: #5E6D7E;
+            --border-color: #E1E4E8;
+            
+            --tag-critical: #D93025;
+            --tag-warning: #F9AB00;
+            --tag-opportunity: #188038;
+
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --radius: 4px;
+        }
+
+        /* --- 全局重置 --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background: var(--bg-color);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- 头部区域 --- */
+        .header {
+            background: var(--card-bg);
+            padding: 2.5rem 3rem;
+            margin-bottom: 2rem;
+            border-top: 6px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+        
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-sub);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 300; /* 咨询报告偏好细字体标题 */
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        /* --- 通用卡片容器 --- */
+        .section-card {
+            background: var(--card-bg);
+            padding: 2.5rem 3rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            border-radius: var(--radius);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 1.1rem;
+            background: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        /* --- Executive Summary --- */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .metric-box {
+            text-align: left;
+            padding-right: 1rem;
+            border-right: 1px solid var(--border-color);
+        }
+        .metric-box:last-child { border-right: none; }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-desc {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            line-height: 1.4;
+        }
+
+        .quote-box {
+            background: #F8F9FA;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            font-style: italic;
+            color: #444;
+            font-size: 1.05rem;
+        }
+
+        /* --- Timeline --- */
+        .timeline-container {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.45rem; /* 调整圆点位置 */
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            z-index: 1;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-content {
+            font-size: 1rem;
+        }
+
+        /* --- Matrix --- */
+        .matrix-container {
+            display: grid;
+            grid-template-columns: 120px 1fr 1fr 1fr;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+
+        .matrix-header-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-top: 3rem; /* 对齐行 */
+        }
+
+        .matrix-header-item {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .matrix-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .matrix-th {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: var(--radius);
+        }
+
+        .matrix-card {
+            background: #F8F9FA;
+            padding: 1rem;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+            border-radius: var(--radius);
+            transition: all 0.2s;
+            height: 100%;
+        }
+
+        .matrix-card:hover {
+            background: #fff;
+            border-color: var(--border-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .matrix-card p { margin-bottom: 0.5rem; }
+        .matrix-card p:last-child { margin-bottom: 0; }
+
+        /* --- Roadmap --- */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .roadmap-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 0;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        
+        .roadmap-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .roadmap-header {
+            padding: 1rem 1.5rem;
+            background: #F8F9FA;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .roadmap-header span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-sub);
+        }
+
+        .roadmap-body {
+            padding: 1.5rem;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .task-item input[type="checkbox"] {
+            margin-top: 5px;
+            margin-right: 10px;
+            accent-color: var(--accent-color);
+        }
+
+        /* --- Insight Box (So What?) --- */
+        .insight-box {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 1.5rem 2rem;
+            margin-top: -2rem; /* 接在 section-card 后面 */
+            margin-bottom: 2rem;
+            border-bottom-left-radius: var(--radius);
+            border-bottom-right-radius: var(--radius);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .insight-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.7);
+            white-space: nowrap;
+            margin-top: 3px;
+        }
+
+        .insight-text {
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* --- Tags --- */
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fff;
+            margin-right: 8px;
+            vertical-align: middle;
+            text-transform: uppercase;
+        }
+        .tag.critical { background: var(--tag-critical); }
+        .tag.warning { background: var(--tag-warning); color: #333; }
+        .tag.opportunity { background: var(--tag-opportunity); }
+
+        /* --- Helper --- */
+        .text-critical { color: var(--tag-critical); }
+        .text-success { color: var(--tag-opportunity); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .header { padding: 1.5rem; }
+            .section-card { padding: 1.5rem; }
+            .summary-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .metrics-row { grid-template-columns: 1fr; border-right: none; }
+            .metric-box { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; padding-right: 0; }
+            .matrix-container { display: flex; flex-direction: column; }
+            .matrix-header-col { display: none; }
+            .roadmap-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Report Header -->
+        <header class="header">
+            <div class="header-meta">
+                <span>Ref: STR-20260203-XM001</span>
+                <span>Confidential</span>
+                <span>Strategy Lab - Auto Practice</span>
+            </div>
+            <h1>小米汽车品牌声誉风险评估<br>与传播战略建议书</h1>
+        </header>
+
+        <!-- Executive Summary -->
+        <section class="section-card" style="margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
+            <div class="section-title">Executive Summary</div>
+            <div class="summary-grid">
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <div class="metric-label">Top Risk Score</div>
+                        <div class="metric-value text-critical">9.0</div>
+                        <div class="metric-desc">粉色SU7身份歧视议题<br><span class="tag critical" style="margin-top:5px; font-size:0.6rem;">CRITICAL</span></div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Trust Recovery</div>
+                        <div class="metric-value text-success">41%</div>
+                        <div class="metric-desc">戒台寺事件后<br>安全体感提升</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">Engagement</div>
+                        <div class="metric-value">38.9%</div>
+                        <div class="metric-desc">刚性卖点内容<br>互动转化率</div>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    “小米汽车当前需聚焦‘可验证技术 + 可感知刚性 + 可共情故事’三大核心，利用安全信任修复品牌声誉，将负面事件转化为差异化竞争优势。”
+                </div>
+            </div>
+        </section>
+        
+        <!-- Insight for Executive Summary -->
+        <div class="insight-box">
+            <div class="insight-label">So What?</div>
+            <div class="insight-text">
+                当前品牌面临“身份歧视”与“技术信任”的双重冲击。建议优先启动“用户守护计划”与“AEB硬核直播”，利用戒台寺事件的正向资产，在T+7周期内完成认知修复。
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <section class="section-card" style="margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
+            <div class="section-title">Timeline & Inflection Points</div>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-date">JAN 10, 2026</div>
+                    <div class="timeline-content">
+                        <span class="tag warning">WARNING</span>
+                        <strong>直男财经《越火越惨》发布</strong>
+                        <div style="color:var(--text-sub); font-size:0.9rem; margin-top:4px;">播放量480万，形成“高端悖论”固定解释框架。</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">JAN 18, 2026</div>
+                    <div class="timeline-content">
+                        <span class="tag critical">CRITICAL</span>
+                        <strong>粉色SU7遭围攻</strong>
+                        <div style="color:var(--text-sub); font-size:0.9rem; margin-top:4px;">风险分飙升至9，升级为“身份歧视”公共议题。</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">JAN 28, 2026</div>
+                    <div class="timeline-content">
+                        <span class="tag critical">CRITICAL</span>
+                        <strong>“小爱智驾过激”事件</strong>
+                        <div style="color:var(--text-sub); font-size:0.9rem; margin-top:4px;">热度55.9万，技术信任缓冲带被击穿。</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">FEB 02, 2026</div>
+                    <div class="timeline-content">
+                        <span class="tag opportunity">INFLECTION</span>
+                        <strong>戒台寺坠沟事件逆转</strong>
+                        <div style="color:var(--text-sub); font-size:0.9rem; margin-top:4px;">车主直播将事故转化为“车身刚性”卖点，风险分回落至2。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insight for Timeline -->
+        <div class="insight-box">
+            <div class="insight-label">So What?</div>
+            <div class="insight-text">
+                负面事件的传播爆发力远超正向（32万转发 vs 4万转发）。需建立“事件-响应-转化”闭环，将高热度负面转化为技术迭代契机，用真实用户案例对冲梗图文化。
+            </div>
+        </div>
+
+        <!-- Strategic Framework -->
+        <section class="section-card" style="margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
+            <div class="section-title">Strategic Framework</div>
+            <div class="matrix-container">
+                <!-- Row Headers (Desktop only) -->
+                <div class="matrix-header-col">
+                    <div class="matrix-header-item">Current<br>Challenges</div>
+                    <div class="matrix-header-item">Mitigation<br>Strategy</div>
+                    <div class="matrix-header-item">Long-term<br>Value</div>
+                </div>
+
+                <!-- Column 1: Reputation -->
+                <div class="matrix-column">
+                    <div class="matrix-th">Reputation (声誉)</div>
+                    <div class="matrix-card">
+                        <p><strong>挑战：</strong>身份歧视议题威胁品牌责任感；技术信任下降27%。</p>
+                    </div>
+                    <div class="matrix-card">
+                        <p><strong>对策：</strong>官方24小时响应阻断发酵；1.9万公里拆解提升品质认知。</p>
+                    </div>
+                    <div class="matrix-card">
+                        <p><strong>价值：</strong>第三方背书（中汽研）对冲舆情；两会预埋安全议题。</p>
+                    </div>
+                </div>
+
+                <!-- Column 2: Competition -->
+                <div class="matrix-column">
+                    <div class="matrix-th">Competition (竞争)</div>
+                    <div class="matrix-card">
+                        <p><strong>挑战：</strong>五菱星空轿跑稀释高端定位；智驾排名落后于华为/特斯拉。</p>
+                    </div>
+                    <div class="matrix-card">
+                        <p><strong>对策：</strong>差异化家庭通勤智驾场景；绑定LV/丽思卡尔顿生态。</p>
+                    </div>
+                    <div class="matrix-card">
+                        <p><strong>价值：</strong>南北耐久长测验证极端性能；建立技术护城河。</p>
+                    </div>
+                </div>
+
+                <!-- Column 3: Psychology -->
+                <div class="matrix-column">
+                    <div class="matrix-th">Psychology (心理)</div>
+                    <div class="matrix-card">
+                        <p><strong>挑战：</strong>梗图文化（冰锅炖小米）稀释性能认知；安全体感依赖个案。</p>
+                    </div>
+                    <div class="matrix-card">
+                        <p><strong>对策：</strong>真实用户故事修复信心；负面事件传播力强于正向。</p>
+                    </div>
+                    <div class="matrix-card">
+                        <p><strong>价值：</strong>用户参与智驾迭代；“用户守护计划”强化品牌温度。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insight for Framework -->
+        <div class="insight-box">
+            <div class="insight-label">So What?</div>
+            <div class="insight-text">
+                需在“声誉-竞争-心理”三维度协同：用声誉动作（守护计划）建立情感连接，用竞争动作（场景差异化）避开红海，用心理动作（真实案例）修复信任。
+            </div>
+        </div>
+
+        <!-- Roadmap -->
+        <section class="section-card" style="margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
+            <div class="section-title">Strategic Roadmap</div>
+            <div class="roadmap-grid">
+                <!-- Phase 1 -->
+                <div class="roadmap-card">
+                    <div class="roadmap-header" style="border-top: 4px solid var(--tag-critical);">
+                        T+0 情绪稳控 <span>Feb 3-9</span>
+                    </div>
+                    <div class="roadmap-body">
+                        <div class="task-item">
+                            <input type="checkbox" checked>
+                            <span>推动警方通报粉色SU7事件进展</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span>上线《一车一故事》戒台寺刚性短片</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span>发布“用户守护计划”（女性顾问）</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="roadmap-card">
+                    <div class="roadmap-header" style="border-top: 4px solid var(--tag-warning);">
+                        T+7 技术验证 <span>Feb 10-16</span>
+                    </div>
+                    <div class="roadmap-body">
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span>夜间+雨天AEB双场景直播</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span>启动牙克石雪地驾驶学院体验</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span>开放智驾测试版给核心用户</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="roadmap-card">
+                    <div class="roadmap-header" style="border-top: 4px solid var(--tag-opportunity);">
+                        T+21 生态强化 <span>Feb 17-23</span>
+                    </div>
+                    <div class="roadmap-body">
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span>启动南北耐久长测（海南vs呼伦贝尔）</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span>知乎技术专栏同步智驾迭代进展</span>
+                        </div>
+                        <div class="task-item">
+                            <input type="checkbox">
+                            <span>联合汽车之家发布耐久测试日报</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insight for Roadmap -->
+        <div class="insight-box">
+            <div class="insight-label">So What?</div>
+            <div class="insight-text">
+                行动遵循“先稳情绪、再证技术、后建生态”逻辑。前两周聚焦用户关怀与技术验证，第三周通过生态绑定强化高端认知，形成长期竞争壁垒。
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
+```
